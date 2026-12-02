@@ -38,22 +38,26 @@ Early stage. Roadmap:
 
 ## How to run Step 1
 
-1. Install Python 3.10 or newer (https://www.python.org/downloads/).
+1. Install Python 3.9 or newer (https://www.python.org/downloads/). On a Mac, check with `python3 --version`.
 2. Download this repository (green **Code** button, then **Download ZIP**) and unzip it.
 3. Open a terminal in the project folder and run:
 
    ```
-   python scripts/01_download_irc.py
+   python3 scripts/01_download_irc.py
    ```
 
 4. The law text is saved in `data/raw/irc/`, along with `retrieval_receipt.json`
-   (source link and date retrieved).
+   (release point, source link and date retrieved).
+
+The script downloads a specific dated version ("release point") of the US Code.
+To use a newer one, find it on the Prior Release Points page and run, for example,
+`python3 scripts/01_download_irc.py 119-110`.
 
 ### Manual fallback
 
 If the script cannot find the file (the website may change its layout):
 
-1. Go to https://uscode.house.gov/download/download.shtml
+1. Go to https://uscode.house.gov/download/priorreleasepoints.htm and open the newest release point.
 2. Under "USC in XML", download **Title 26 - Internal Revenue Code**.
 3. Unzip it into `data/raw/irc/`.
 
