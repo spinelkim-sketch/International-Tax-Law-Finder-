@@ -28,7 +28,7 @@ citation, so a lawyer can verify it. It does not write its own legal answers.**
 Early stage. Roadmap:
 
 - [x] Step 1: Download the Internal Revenue Code
-- [ ] Step 2: Download Treasury Regulations and OECD GloBE materials
+- [x] Step 2: Download Treasury Regulations and OECD GloBE materials
 - [ ] Step 3: Split the law into labeled pieces (layer, section, source link, date)
 - [ ] Step 4: Keyword search (BM25)
 - [ ] Step 5: Meaning-based search
@@ -53,13 +53,45 @@ The script downloads a specific dated version ("release point") of the US Code.
 To use a newer one, find it on the Prior Release Points page and run, for example,
 `python3 scripts/01_download_irc.py 119-110`.
 
-### Manual fallback
+### Manual fallback (Step 1)
 
 If the script cannot find the file (the website may change its layout):
 
 1. Go to https://uscode.house.gov/download/priorreleasepoints.htm and open the newest release point.
 2. Under "USC in XML", download **Title 26 - Internal Revenue Code**.
 3. Unzip it into `data/raw/irc/`.
+
+## How to run Step 2
+
+Run these from the project's main folder, after Step 1.
+
+**Treasury Regulations (26 CFR, Part 1 by default):**
+
+```
+python3 scripts/02_download_ecfr.py
+```
+
+This saves the XML in `data/raw/ecfr/`. For other parts, add `--parts`, for
+example `python3 scripts/02_download_ecfr.py --parts 1 301`.
+
+**OECD Pillar Two (GloBE) documents:**
+
+```
+python3 scripts/02b_download_oecd.py
+```
+
+This saves what it can in `data/raw/oecd/`. The OECD website sometimes blocks
+automatic downloads, and the main Model Rules and Commentary PDFs must be
+downloaded by hand. The script prints the page to open. Save those PDFs in
+`data/raw/oecd/` too.
+
+The list of OECD documents is in `sources/oecd_sources.json`. It holds links only.
+
+### Manual fallback for Step 2
+
+- **Treasury Regulations:** open https://www.ecfr.gov/current/title-26, choose a Part,
+  and download it (XML if offered, otherwise PDF).
+- **OECD:** use the links in `sources/oecd_sources.json`.
 
 ## About the law text
 
