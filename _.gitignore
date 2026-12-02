@@ -1,0 +1,10 @@
+# Downloaded law text is re-created by the scripts, so it stays out of GitHub.
+# (US law is public domain, but OECD documents are copyrighted.)
+data/raw/
+data/processed/
+
+# Python housekeeping
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

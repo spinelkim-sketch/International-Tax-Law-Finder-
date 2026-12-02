@@ -1,0 +1,5 @@
+# Step 1 (downloading the Internal Revenue Code) needs nothing extra.
+# These are added in later steps:
+# rank-bm25        # keyword search (BM25)
+# sentence-transformers   # meaning-based search
+# streamlit        # simple web page

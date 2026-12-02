@@ -1,1 +1,68 @@
-# International-Tax-Law-Finder-
+# International Tax Law Finder
+
+A search tool that helps a lawyer find the relevant rule across three layers of
+international tax law:
+
+| Layer | Source |
+|---|---|
+| US Internal Revenue Code (Title 26) | Office of the Law Revision Counsel |
+| Treasury Regulations | eCFR / GovInfo |
+| OECD Pillar Two (GloBE Model Rules, 15% minimum tax) | OECD |
+
+It grew out of my MSCS2201 (Artificial Intelligence) midterm, which compared two
+ways of finding law:
+
+- **Keyword search (BM25):** precise, easy to explain, good for exact citations
+  such as "951A", but misses law that uses different wording.
+- **Meaning-based search (language models):** finds law by meaning (e.g., "global
+  minimum tax" reaches "GloBE"), but is costlier, harder to explain, and can be wrong.
+
+**This project combines both, and always shows the actual law text with a
+citation, so a lawyer can verify it. It does not write its own legal answers.**
+
+> **Not legal advice.** Law changes. Always check results against the current
+> official text. Do not enter confidential client information.
+
+## Status
+
+Early stage. Roadmap:
+
+- [x] Step 1: Download the Internal Revenue Code
+- [ ] Step 2: Download Treasury Regulations and OECD GloBE materials
+- [ ] Step 3: Split the law into labeled pieces (layer, section, source link, date)
+- [ ] Step 4: Keyword search (BM25)
+- [ ] Step 5: Meaning-based search
+- [ ] Step 6: Combine the two rankings
+- [ ] Step 7: Test set of real questions with known correct answers
+- [ ] Step 8: Simple web page for searching
+
+## How to run Step 1
+
+1. Install Python 3.10 or newer (https://www.python.org/downloads/).
+2. Download this repository (green **Code** button, then **Download ZIP**) and unzip it.
+3. Open a terminal in the project folder and run:
+
+   ```
+   python scripts/01_download_irc.py
+   ```
+
+4. The law text is saved in `data/raw/irc/`, along with `retrieval_receipt.json`
+   (source link and date retrieved).
+
+### Manual fallback
+
+If the script cannot find the file (the website may change its layout):
+
+1. Go to https://uscode.house.gov/download/download.shtml
+2. Under "USC in XML", download **Title 26 - Internal Revenue Code**.
+3. Unzip it into `data/raw/irc/`.
+
+## About the law text
+
+Downloaded law text is not stored in this repository. The scripts re-create it.
+US federal law is public domain, but OECD documents are copyrighted, so this
+repository links to them rather than copying them.
+
+## License
+
+To be chosen (MIT is a common, permissive choice).
