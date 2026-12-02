@@ -1,0 +1,26 @@
+{
+  "note": "Links to official OECD Pillar Two (GloBE) materials. OECD documents are copyrighted, so this repository stores links only. The download script saves copies to data/raw/oecd/ on your own computer, which is excluded from GitHub.",
+  "documents": [
+    {
+      "id": "globe-landing-page",
+      "title": "Global Anti-Base Erosion Model Rules (Pillar Two): OECD landing page (Model Rules, Commentary, Administrative Guidance)",
+      "page_url": "https://oecd.org/en/topics/sub-issues/global-minimum-tax/global-anti-base-erosion-model-rules-pillar-two.html",
+      "pdf_url": null,
+      "manual_note": "Open this page and download the GloBE Model Rules and the Consolidated Commentary (2026, published 28 May 2026) as PDFs."
+    },
+    {
+      "id": "side-by-side-package-2026",
+      "title": "Side-by-Side Package (5 January 2026)",
+      "page_url": "https://oecd.org/en/topics/sub-issues/global-minimum-tax/global-anti-base-erosion-model-rules-pillar-two.html",
+      "pdf_url": "https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-minimum-tax/side-by-side-package.pdf",
+      "file_name": "side-by-side-package-2026-01.pdf"
+    },
+    {
+      "id": "administrative-guidance-2026-09",
+      "title": "Administrative Guidance on the GloBE Model Rules (September 2026)",
+      "page_url": "https://oecd.org/en/topics/sub-issues/global-minimum-tax/global-anti-base-erosion-model-rules-pillar-two.html",
+      "pdf_url": "https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/global-minimum-tax/administrative-guidance-on-the-global-anti-base-erosion-model-rules-pillar-two-september-2026.pdf",
+      "file_name": "administrative-guidance-2026-09.pdf"
+    }
+  ]
+}
