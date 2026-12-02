@@ -24,6 +24,7 @@ Uses only Python's built-in tools: nothing extra to install.
 """
 
 import argparse
+import gzip
 import json
 import sys
 import urllib.error
@@ -36,10 +37,24 @@ TITLE = 26
 OUT_DIR = Path("data/raw/ecfr")
 
 
+def decode_body(raw: bytes, encoding: str) -> bytes:
+    """The eCFR only answers requests that accept compression, so we ask for
+    gzip and unpack it here."""
+    if encoding and encoding.lower() == "gzip":
+        return gzip.decompress(raw)
+    return raw
+
+
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "intl-tax-law-finder/0.1"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "intl-tax-law-finder/0.1",
+            "Accept-Encoding": "gzip",
+        },
+    )
     with urllib.request.urlopen(req, timeout=600) as resp:
-        return resp.read()
+        return decode_body(resp.read(), resp.headers.get("Content-Encoding", ""))
 
 
 def pick_title_date(titles_json: dict, title_number: int):
@@ -84,6 +99,11 @@ def main() -> int:
             data = fetch(url)
         except urllib.error.HTTPError as err:
             print(f"  Could not download Part {part} (HTTP error {err.code}). Skipping.")
+            try:
+                detail = err.read().decode("utf-8", errors="replace")[:300]
+                print(f"  Server said: {detail}")
+            except Exception:
+                pass
             continue
         out_file = OUT_DIR / f"title-{TITLE}-part-{part}.xml"
         out_file.write_bytes(data)
