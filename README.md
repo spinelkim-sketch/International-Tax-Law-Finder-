@@ -29,7 +29,7 @@ Early stage. Roadmap:
 
 - [x] Step 1: Download the Internal Revenue Code
 - [x] Step 2: Download Treasury Regulations and OECD GloBE materials
-- [ ] Step 3: Split the law into labeled pieces (layer, section, source link, date)
+- [x] Step 3: Split the law into labeled pieces (layer, section, source link, date)
 - [ ] Step 4: Keyword search (BM25)
 - [ ] Step 5: Meaning-based search
 - [ ] Step 6: Combine the two rankings
@@ -92,6 +92,36 @@ The list of OECD documents is in `sources/oecd_sources.json`. It holds links onl
 - **Treasury Regulations:** open https://www.ecfr.gov/current/title-26, choose a Part,
   and download it (XML if offered, otherwise PDF).
 - **OECD:** use the links in `sources/oecd_sources.json`.
+
+## How to run Step 3
+
+Splits all three layers into small labeled pieces and saves them in
+`data/processed/chunks.jsonl` (one piece per line). Each piece keeps its
+citation, heading, source link and version, so every later search result can be
+traced back to the exact law text.
+
+1. Install the PDF reader once (needed for the OECD documents):
+
+   ```
+   python3 -m pip install pypdf
+   ```
+
+2. Run:
+
+   ```
+   python3 scripts/03_build_chunks.py
+   ```
+
+3. The script prints how many pieces it found in each layer, with a few example
+   citations. If a layer shows 0, read the message above the summary.
+
+How the pieces are made:
+
+- **Internal Revenue Code and Treasury Regulations:** one entry per section
+  (for example, 26 U.S.C. § 951A; 26 CFR § 1.951A-1). Sections longer than about
+  250 words are cut into overlapping pieces, each with the full citation.
+- **OECD PDFs:** one entry per page (citation includes the page number),
+  with long pages cut the same way. Cutting by Article is a later improvement.
 
 ## About the law text
 
