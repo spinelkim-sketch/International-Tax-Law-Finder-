@@ -1,5 +1,10 @@
-# Step 1 (downloading the Internal Revenue Code) needs nothing extra.
-# These are added in later steps:
-# rank-bm25        # keyword search (BM25)
+# Install with:  python3 -m pip install -r requirements.txt
+# Steps 1 and 2 (downloading) need nothing extra.
+
+# Step 3: reads the OECD PDFs
+pypdf
+
+# Added in later steps:
+# rank-bm25               # keyword search (BM25)
 # sentence-transformers   # meaning-based search
-# streamlit        # simple web page
+# streamlit               # simple web page
