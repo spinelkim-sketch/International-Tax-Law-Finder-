@@ -1,0 +1,11 @@
+# Install with:  python3 -m pip install -r requirements.txt
+# Steps 1, 2 (downloading), 4 and 6 need nothing beyond these.
+
+# Step 3: reads the OECD PDFs
+pypdf
+
+# Step 5: meaning-based search (large download, includes PyTorch)
+sentence-transformers
+
+# Step 8: the web page
+streamlit
